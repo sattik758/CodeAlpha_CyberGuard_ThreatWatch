@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Network captures and raw logs
+*.pcap
+*.pcapng
+eve.json
+fast.log
+stats.log
+suricata.log
+
+# Generated reports
+reports/alert_report.json
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
