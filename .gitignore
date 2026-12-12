@@ -24,3 +24,10 @@ reports/alert_report.json
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Dashboard backups
+**/backup_before_visual_update/
+**/visual_backup_*/
+
+# Outdated dashboard setup notes
+CyberGuard_ThreatWatch_Dashboard/README.txt

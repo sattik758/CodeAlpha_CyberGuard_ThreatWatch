@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberGuard ThreatWatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <img class="brand-logo"
+           src="{{ url_for('static', filename='cyberguard-logo.webp') }}"
+           alt="CyberGuard ThreatWatch detective logo">
+    </div>
+    <nav>
+      <a class="active" href="#overview">⌂ <span>Overview</span></a>
+      <a href="#events">◉ <span>Alerts</span></a>
+      <a href="#analytics">▥ <span>Analytics</span></a>
+      <a href="#rules">◎ <span>Detection Rules</span></a>
+      <a href="#incident">▤ <span>Incident Dossiers</span></a>
+      <a href="#system">⚙ <span>System</span></a>
+    </nav>
+    <div class="sidebar-foot">FIELD NODE / WSL2<br><span>LOCAL MONITORING CONSOLE</span></div>
+  </aside>
+
+  <main class="main" id="overview">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">CYBERGUARD // THREATWATCH</div>
+        <h1>OPERATIONS DASHBOARD</h1>
+        <p>REAL-TIME NETWORK IDS &nbsp;|&nbsp; DETECTION &nbsp;|&nbsp; ANALYSIS &nbsp;|&nbsp; RESPONSE</p>
+      </div>
+      <div class="top-status">
+        <span class="live-dot"></span><span id="monitor-status">CHECKING</span>
+        <span class="interface" id="interface-name">WSL2 / eth0</span>
+        <span class="mode">LIVE LOG VIEW</span>
+      </div>
+    </header>
+
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <section class="metrics">
+      <article class="metric red"><span class="metric-icon">⚠</span><div><label>HISTORICAL ALERTS</label><strong id="total-alerts">—</strong><small>All readable EVE alerts</small></div></article>
+      <article class="metric amber"><span class="metric-icon">◷</span><div><label>RECENT ALERTS (24H)</label><strong id="recent-alerts">—</strong><small>Last 24 hours</small></div></article>
+      <article class="metric green"><span class="metric-icon">◇</span><div><label>DETECTION RULES</label><strong id="active-rules">—</strong><small>Distinct SIDs observed</small></div></article>
+      <article class="metric cyan"><span class="metric-icon">⌘</span><div><label>MONITORING INTERFACE</label><strong id="interface-card">eth0</strong><small>Configured Suricata sensor</small></div></article>
+    </section>
+
+    <section class="grid-main" id="analytics">
+      <article class="panel timeline-panel">
+        <div class="panel-head"><h2>⌁ &nbsp; DETECTION ACTIVITY TIMELINE</h2><span>LAST 10 HOURS</span></div>
+        <div class="chart-wrap"><canvas id="timeline-chart"></canvas></div>
+      </article>
+      <article class="panel protocol-panel">
+        <div class="panel-head"><h2>◇ &nbsp; PROTOCOL DISTRIBUTION</h2><span>24H</span></div>
+        <div class="chart-wrap doughnut-wrap"><canvas id="protocol-chart"></canvas></div>
+      </article>
+      <article class="panel source-panel">
+        <div class="panel-head"><h2>⌖ &nbsp; TOP SOURCE IPS</h2><span>BY ALERT COUNT</span></div>
+        <div id="source-list" class="source-list"><p class="empty">Waiting for alert data…</p></div>
+      </article>
+      <article class="panel severity-panel">
+        <div class="panel-head"><h2>⛨ &nbsp; ALERT SEVERITY</h2><span>24H</span></div>
+        <div id="severity-bars" class="severity-bars"></div>
+        <div class="severity-legend"><span class="high">● High</span><span class="medium">● Medium</span><span class="low">● Low</span></div>
+      </article>
+      <article class="panel events-panel" id="events">
+        <div class="panel-head"><h2>☷ &nbsp; RECENT DETECTION EVENTS</h2><span>FROM SURICATA EVE.JSON</span></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>TIME</th><th>SID</th><th>DETECTION / SIGNATURE</th><th>SOURCE IP</th><th>PROTOCOL</th><th>SEVERITY</th></tr></thead>
+            <tbody id="events-body"><tr><td colspan="6" class="empty">Waiting for Suricata alerts…</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="panel dossier-panel" id="incident">
+        <div class="panel-head"><h2>▤ &nbsp; INCIDENT DOSSIER</h2><span>LAB RECORD</span></div>
+        <div class="dossier-art">CLASSIFIED // TRAINING ENVIRONMENT</div>
+        <h3>Controlled Detection Environment</h3>
+        <dl><dt>Sensor</dt><dd id="dossier-interface">eth0</dd><dt>Log source</dt><dd>EVE JSON</dd><dt>Assessment</dt><dd class="green-text">Alert data only</dd></dl>
+        <p class="dossier-note">An IDS alert is an observation, not proof of an attack. Investigate source, destination, rule context and test activity before classifying an incident.</p>
+      </article>
+      <article class="panel system-panel" id="system">
+        <div class="panel-head"><h2>⌁ &nbsp; SYSTEM STATUS</h2><span>LOCAL NODE</span></div>
+        <div class="status-row"><i></i><span>Dashboard API</span><b>ONLINE</b></div>
+        <div class="status-row"><i></i><span>Suricata EVE log</span><b id="log-status">CHECKING</b></div>
+        <div class="status-row"><i></i><span>Monitored interface</span><b id="system-interface">eth0</b></div>
+        <div class="status-row"><i></i><span>Last refresh</span><b id="last-refresh">—</b></div>
+        <p class="system-foot">Local development console · Not an IPS · No traffic is blocked by this dashboard.</p>
+      </article>
+    </section>
+    <footer>CYBERGUARD THREATWATCH v0.1 &nbsp; | &nbsp; NETWORK INTRUSION DETECTION &amp; MONITORING <span>EDUCATIONAL / AUTHORIZED MONITORING ONLY</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
